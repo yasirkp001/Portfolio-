@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@custom-variant wide (@media (min-width: 781px) and (aspect-ratio > 4/5));
+@custom-variant desktop (@media (min-width: 960px) and (min-aspect-ratio: 4/5));
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-caption: max(14px, 1.04vw);
+  --text-copy: max(15px, 1.18vw);
+}
+
+@layer base {
+  a:hover, a:focus-visible {
+    @apply underline underline-offset-[.16em];
+  }
+}
+
+@layer components {
+  .slide {
+    @apply flex min-h-svh flex-col px-[5.55vw] py-[4vw] text-caption text-[#181818] wide:pt-[.45vw] wide:pb-[1.2vw];
+  }
+  .slide h2 {
+    @apply mt-[10svh] mb-[6svh] text-[12.6vw] font-bold leading-[.965] tracking-[-.074em] wide:mt-[4.4vw] wide:mb-[4.6vw] wide:text-[8.15vw];
+  }
+  .copy {
+    @apply text-copy leading-[1.4] tracking-[.005em];
+  }
+}
+
+.portrait-tape {
+  position: absolute;
+  width: 37%;
+  height: 8%;
+  top: -3.5%;
+  left: 32%;
+  rotate: 7deg;
+  background: repeating-linear-gradient(96deg, #fff2 0 1px, transparent 1px 3px), #ebdbb6c9;
+  clip-path: polygon(0 0,100% 0,99% 12%,100% 20%,99% 37%,100% 52%,99% 67%,100% 82%,99% 100%,0 100%,1% 83%,0 70%,1% 58%,0 40%,1% 24%);
+}
+
+@media (width < 781px) {
+  html { scroll-padding-top: 4rem; }
+  html:has(#mobile-menu[open]) { overflow: hidden; }
+}
